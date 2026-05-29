@@ -1,0 +1,703 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Déborah Coiffure Esthétique : institut de beauté au port de Sant'Ambroggio, Lumio</title>
+<meta name="description" content="Salon de coiffure et institut de beauté au port de Sant'Ambroggio, Lumio. Coiffure, soins visage K-Beauty, massages Renata França et ongles. 4,9/5, 274 avis."/>
+<meta name="theme-color" content="#1F5C49"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="./tailwind.css"/>
+<style>
+  :root{
+    --bg:#F6EFE2;--bg2:#FBF7EE;--ink:#1A201C;--ink2:#5C615A;
+    --accent:#1F5C49;--gold:#B98B3E;--line:#E2D7C2;--wood:#C79A63;--turq:#2E8C9E;
+  }
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+  body{background:var(--bg);color:var(--ink);font-family:'Jost',system-ui,sans-serif;line-height:1.7;overflow-x:hidden;}
+  .font-display{font-family:'Cormorant Garamond',Georgia,serif;}
+  .eyebrow{font-family:'Jost',sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:.28em;font-size:.74rem;}
+  .track-wide{letter-spacing:.06em;}
+  .track-wider{letter-spacing:.18em;}
+
+  /* Reveals: filet de sécurité */
+  .js-ready [data-reveal]{opacity:0;transform:translateY(16px);animation:autoreveal .55s ease-out .12s forwards;}
+  @keyframes autoreveal{to{opacity:1;transform:translateY(0)}}
+
+  /* Scrim permanent hero */
+  .scrim{position:absolute;inset:0;pointer-events:none;
+    background:
+      radial-gradient(60% 45% at 50% 50%, rgba(12,22,18,.42) 0%, transparent 70%),
+      linear-gradient(180deg, rgba(12,22,18,.55) 0%, rgba(12,22,18,.16) 24%, transparent 46%, transparent 58%, rgba(12,22,18,.38) 84%, rgba(12,22,18,.74) 100%);
+  }
+  .hero-img{filter:brightness(.9) saturate(1.06) contrast(1.04);}
+  .hero-txt{text-shadow:0 1px 2px rgba(0,0,0,.45),0 2px 18px rgba(0,0,0,.35);}
+
+  .chip{background:rgba(12,22,18,.42);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);color:#fff;border:1px solid rgba(255,255,255,.16);}
+
+  /* Sunburst hero rays: animate in fan (one-shot via load) */
+  .ray{transform-box:fill-box;transform-origin:center bottom;transform:scaleY(0);}
+  .js-ready .ray{animation:rayup .85s cubic-bezier(.2,.7,.2,1) forwards;}
+  @keyframes rayup{to{transform:scaleY(1)}}
+
+  .halo{animation:halopulse 8s ease-in-out infinite;}
+  @keyframes halopulse{0%,100%{opacity:.55}50%{opacity:.9}}
+
+  /* Cards radius maîtrisé */
+  .card-r{border-radius:6px;}
+  .ufield{transition:transform .18s ease, box-shadow .18s ease, border-color .24s ease;}
+  .ufield:hover,.ufield:focus-within{transform:translateY(-4px);box-shadow:0 12px 32px rgba(185,139,62,.18);border-color:var(--gold);}
+
+  .cta-emrld{background:var(--accent);color:#FBF7EE;border:1px solid rgba(185,139,62,.55);transition:box-shadow .22s ease,transform .22s ease;}
+  .cta-emrld:hover{box-shadow:0 0 0 1px rgba(185,139,62,.6),0 12px 38px rgba(185,139,62,.4),0 0 60px rgba(185,139,62,.25);transform:translateY(-2px);}
+  .cta-ghost{border:1px solid var(--gold);color:var(--accent);transition:background .2s ease,color .2s ease;}
+  .cta-ghost:hover{background:var(--gold);color:#FBF7EE;}
+
+  /* Univers ray (cadran) active state */
+  .dial-ray{transition:stroke .24s ease, opacity .24s ease;}
+  .dial-spoke.is-active .dial-ray,.dial-spoke:hover .dial-ray{stroke:var(--gold);opacity:1;}
+
+  .nav-link{position:relative;}
+  .nav-link::after{content:"";position:absolute;left:0;bottom:-4px;height:1px;width:0;background:var(--gold);transition:width .25s ease;}
+  .nav-link:hover::after{width:100%;}
+
+  #menu-overlay{transition:opacity .3s ease, visibility .3s ease;}
+  #menu-overlay[hidden]{opacity:0;visibility:hidden;}
+
+  .grain{background-image:radial-gradient(rgba(26,32,28,.025) 1px,transparent 1px);background-size:4px 4px;}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .js-ready [data-reveal]{animation:none;opacity:1;transform:none;}
+    .ray{transform:scaleY(1);animation:none;}
+    .halo{animation:none;opacity:.7;}
+  }
+</style>
+</head>
+<body class="antialiased grain">
+
+<!-- ============ NAV DOCK ============ -->
+<header id="nav" class="fixed top-0 inset-x-0 z-50 transition-colors duration-300">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 h-[68px] flex items-center justify-between">
+    <a href="#top" class="flex items-center gap-2.5 group" aria-label="Déborah, accueil">
+      <svg width="26" height="26" viewBox="0 0 40 40" aria-hidden="true" class="shrink-0">
+        <g stroke="currentColor" stroke-width="1.4" stroke-linecap="round" class="text-gold">
+          <!-- micro sunburst 12 rays -->
+          <g id="micro-rays"></g>
+        </g>
+        <circle cx="20" cy="20" r="4.2" fill="none" stroke="currentColor" stroke-width="1.4" class="text-gold"/>
+      </svg>
+      <span class="font-display text-[1.35rem] leading-none track-wider nav-word">DÉBORAH</span>
+    </a>
+    <nav class="hidden md:flex items-center gap-8 text-[.92rem]">
+      <a href="#univers" class="nav-link nav-mid">Univers</a>
+      <a href="#equipe" class="nav-link nav-mid">L'équipe</a>
+      <a href="#avis" class="nav-link nav-mid">Avis</a>
+      <a href="https://www.planity.com/deborah-coiffure-esthetique-20260-lumio" target="_blank" rel="noopener"
+         class="cta-emrld card-r px-5 py-2.5 text-[.86rem] track-wide font-medium">Réserver</a>
+    </nav>
+    <div class="flex md:hidden items-center gap-3">
+      <a href="https://www.planity.com/deborah-coiffure-esthetique-20260-lumio" target="_blank" rel="noopener"
+         class="cta-emrld card-r px-4 py-2 text-[.8rem] track-wide font-medium">Réserver</a>
+      <button id="menu-open" aria-label="Ouvrir le menu" class="nav-mid p-1.5">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- mobile menu overlay -->
+<div id="menu-overlay" hidden class="fixed inset-0 z-[60] bg-accent text-bg2 flex flex-col">
+  <div class="px-5 h-[68px] flex items-center justify-between">
+    <span class="font-display text-[1.4rem] track-wider">DÉBORAH</span>
+    <button id="menu-close" aria-label="Fermer le menu" class="p-1.5 text-bg2">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <nav class="flex-1 flex flex-col justify-center gap-2 px-7 -mt-10">
+    <a href="#univers" class="m-link font-display text-4xl py-3 border-b border-white/15">Nos univers</a>
+    <a href="#kbeauty" class="m-link font-display text-4xl py-3 border-b border-white/15">K-Beauty</a>
+    <a href="#equipe" class="m-link font-display text-4xl py-3 border-b border-white/15">L'équipe</a>
+    <a href="#avis" class="m-link font-display text-4xl py-3 border-b border-white/15">Avis</a>
+    <a href="#infos" class="m-link font-display text-4xl py-3 border-b border-white/15">Accès</a>
+    <a href="https://www.planity.com/deborah-coiffure-esthetique-20260-lumio" target="_blank" rel="noopener"
+       class="mt-7 inline-flex items-center justify-center gap-2 bg-gold text-ink card-r px-6 py-4 track-wide font-medium text-[.95rem]">
+       Réserver sur Planity
+    </a>
+  </nav>
+</div>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="relative min-h-[100svh] flex items-center justify-center overflow-hidden">
+  <img id="hero-image" src="./assets/images/salon-02.jpg" alt="Salon Déborah au port de Sant'Ambroggio, vue sur la marine et les voiliers" class="hero-img absolute inset-0 w-full h-full object-cover" loading="eager" fetchpriority="high" decoding="async"/>
+  <div class="scrim"></div>
+
+  <!-- sunburst behind wordmark -->
+  <div class="absolute inset-0 flex items-center justify-center pointer-events-none" aria-hidden="true">
+    <div class="relative" style="width:min(90vw,720px);aspect-ratio:1;">
+      <div class="halo absolute inset-0" style="background:radial-gradient(closest-side, rgba(185,139,62,.42), rgba(185,139,62,.08) 55%, transparent 72%);"></div>
+      <svg viewBox="0 0 400 400" class="absolute inset-0 w-full h-full">
+        <g id="hero-rays" stroke="#E9C77A" stroke-width="1.5" stroke-linecap="round"></g>
+      </svg>
+    </div>
+  </div>
+
+  <div class="relative z-10 text-center px-6 max-w-3xl mx-auto">
+    <p class="eyebrow hero-txt" style="color:#F2E2BE" data-reveal>Institut de beauté · Marine de Sant'Ambroggio</p>
+    <h1 class="hero-txt font-display font-light text-white track-wider mt-5 leading-[0.95]" style="font-size:clamp(3rem,13vw,7.5rem);">DÉBORAH</h1>
+    <p class="hero-txt font-display italic text-white/95 mt-3" style="font-size:clamp(1.15rem,3.4vw,1.7rem);" data-reveal>Coiffure, soins, massages et ongles, entre mer et montagne.</p>
+
+    <div class="flex flex-wrap items-center justify-center gap-3 mt-7" data-reveal>
+      <span class="chip card-r px-4 py-2 text-[.82rem] hero-txt inline-flex items-center gap-1.5">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="#E9C77A" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.7 1.4 6.8L12 17.8 5.9 21.3l1.4-6.8L2.2 9l6.9-.7z"/></svg>
+        <strong class="font-medium">4,9 / 5</strong><span class="opacity-80">· 274 avis</span>
+      </span>
+      <span class="chip card-r px-4 py-2 text-[.82rem] hero-txt">Réservation en ligne</span>
+      <span class="chip card-r px-4 py-2 text-[.82rem] hero-txt">Soins K-Beauty</span>
+    </div>
+
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-3 mt-9" data-reveal>
+      <a href="https://www.planity.com/deborah-coiffure-esthetique-20260-lumio" target="_blank" rel="noopener"
+         class="cta-emrld card-r px-7 py-3.5 track-wide font-medium text-[.95rem] w-full sm:w-auto">Réserver sur Planity</a>
+      <a href="#univers" class="card-r px-7 py-3.5 track-wide font-medium text-[.95rem] w-full sm:w-auto hero-txt"
+         style="border:1px solid rgba(233,199,122,.7);color:#fff;background:rgba(12,22,18,.25);">Découvrir nos univers</a>
+    </div>
+  </div>
+
+  <a href="#manifeste" aria-label="Faire défiler" class="absolute bottom-6 left-1/2 -translate-x-1/2 z-10 hero-txt" style="color:#F2E2BE">
+    <svg width="22" height="34" viewBox="0 0 22 34" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+      <rect x="1" y="1" width="20" height="32" rx="10"/><circle cx="11" cy="9" r="2.4" fill="currentColor" stroke="none"><animate attributeName="cy" values="9;18;9" dur="1.8s" repeatCount="indefinite"/></circle>
+    </svg>
+  </a>
+</section>
+
+<!-- ============ MANIFESTE (émeraude immersif) ============ -->
+<section id="manifeste" class="relative bg-accent text-bg2 overflow-hidden">
+  <svg class="absolute -bottom-1/3 left-1/2 -translate-x-1/2 w-[150%] max-w-none opacity-[0.13]" viewBox="0 0 400 200" aria-hidden="true">
+    <g id="manifeste-rays" stroke="#E9C77A" stroke-width="1"></g>
+  </svg>
+  <div class="relative max-w-4xl mx-auto px-6 py-24 sm:py-32 text-center">
+    <p class="eyebrow text-gold" data-reveal>La passion au service du bien-être</p>
+    <p class="font-display font-light mt-6" style="font-size:clamp(1.7rem,4.6vw,3.1rem);line-height:1.25;" data-reveal>
+      Sous les galeries du port de Sant'Ambroggio, une équipe de <span class="italic text-[#E9C77A]">quatre professionnelles</span> vous accueille dans une ambiance chaleureuse et familiale, entre mer turquoise et maquis corse.
+    </p>
+    <p class="text-bg2/80 mt-7 max-w-xl mx-auto text-[1.02rem]" data-reveal>
+      Coiffure, esthétique, massages bien-être et beauté des mains : une prise en charge complète, de la tête aux pieds, dans un cadre de rêve au bord de l'eau.
+    </p>
+  </div>
+</section>
+
+<!-- ============ CADRAN 4 UNIVERS ============ -->
+<section id="univers" class="relative py-20 sm:py-28">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+      <p class="eyebrow text-gold" data-reveal>Le cadran des univers</p>
+      <h2 class="font-display font-light mt-3 leading-tight" style="font-size:clamp(2rem,5.4vw,3.4rem);" data-reveal>Quatre lumières, un même soleil</h2>
+      <p class="text-ink2 mt-4" data-reveal>Chaque univers a sa praticienne et son rituel. Choisissez votre rayon, réservez en ligne.</p>
+    </div>
+
+    <!-- DESKTOP: cadran radial -->
+    <div class="hidden lg:block relative" style="height:680px;">
+      <!-- moyeu sunburst central -->
+      <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none" style="width:340px;height:340px;" aria-hidden="true">
+        <svg viewBox="0 0 340 340" class="w-full h-full">
+          <g id="dial-rays" stroke="var(--gold)" stroke-width="1.1"></g>
+          <circle cx="170" cy="170" r="46" fill="var(--bg2)" stroke="var(--gold)" stroke-width="1.2"/>
+          <circle cx="170" cy="170" r="46" fill="none" stroke="var(--gold)" stroke-width="1.2" stroke-dasharray="3 5" transform="rotate(0 170 170)"/>
+        </svg>
+        <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+          <span class="font-display text-accent leading-none" style="font-size:2.6rem;">4</span>
+          <span class="eyebrow text-ink2 mt-1" style="font-size:.62rem;">univers</span>
+        </div>
+      </div>
+
+      <!-- 4 cartes positionnées en arc, reliées par dial-spoke (svg lines drawn via JS) -->
+      <svg class="absolute inset-0 w-full h-full pointer-events-none" id="dial-links" aria-hidden="true"></svg>
+
+      <!-- carte 1 - Coiffure (haut gauche) -->
+      <article class="dial-spoke ufield card-r bg-bg2 border border-line p-6 absolute" data-univers="coiffure"
+               style="width:300px;left:6%;top:4%;">
+        <div class="flex items-start justify-between">
+          <h3 class="font-display text-2xl text-accent">Coiffure</h3>
+          <svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><g class="u-mini" stroke="var(--gold)" stroke-width="1.3"></g><circle cx="20" cy="20" r="3.4" fill="none" stroke="var(--gold)" stroke-width="1.3"/></svg>
+        </div>
+        <p class="text-[.82rem] text-ink2 track-wide mt-0.5">Avec Laetitia &amp; Céline</p>
+        <ul class="mt-4 space-y-2 text-[.92rem] text-ink/90">
+          <li class="flex justify-between gap-3"><span>Shampoing + Brushing</span><span class="text-gold font-medium whitespace-nowrap">24-40 €</span></li>
+          <li class="flex justify-between gap-3"><span>Coloration + soins + brushing</span><span class="text-gold font-medium whitespace-nowrap">78-115 €</span></li>
+          <li class="flex justify-between gap-3"><span>Mèches</span><span class="text-gold font-medium whitespace-nowrap">dès 102 €</span></li>
+          <li class="flex justify-between gap-3"><span>Coupe homme</span><span class="text-gold font-medium whitespace-nowrap">16-24 €</span></li>
+        </ul>
+        <a href="https://www.planity.com/deborah-coiffure-esthetique-20260-lumio" target="_blank" rel="noopener" class="cta-ghost card-r mt-5 inline-flex w-full justify-center py-2.5 text-[.85rem] track-wide font-medium">Réserver coiffure</a>
+      </article>
+
+      <!-- carte 2 - Soins visage (haut droite) -->
+      <article class="dial-spoke ufield card-r bg-bg2 border border-line p-6 absolute" data-univers="visage"
+               style="width:300px;right:6%;top:4%;">
+        <div class="flex items-start justify-between">
+          <h3 class="font-display text-2xl text-accent leading-tight">Soins visage<br><span class="text-[1.05rem]">K-Beauty</span></h3>
+          <svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><g class="u-mini" stroke="var(--gold)" stroke-width="1.3"></g><circle cx="20" cy="20" r="3.4" fill="none" stroke="var(--gold)" stroke-width="1.3"/></svg>
+        </div>
+        <p class="text-[.82rem] text-ink2 track-wide mt-0.5">Avec Déborah, 20 ans d'expertise</p>
+        <ul class="mt-4 space-y-2 text-[.92rem] text-ink/90">
+          <li class="flex justify-between gap-3"><span>Soin Booster Collagène</span><span class="text-gold font-medium whitespace-nowrap">dès 120 €</span></li>
+          <li class="flex justify-between gap-3"><span>Microneedling Exosome</span><span class="text-gold font-medium whitespace-nowrap">120 €</span></li>
+          <li class="flex justify-between gap-3"><span>V-Tox Lift</span><span class="text-gold font-medium whitespace-nowrap">90 €</span></li>
+          <li class="flex justify-between gap-3"><span>Peeling Illuminé</span><span class="text-gold font-medium whitespace-nowrap">110 €</span></li>
+        </ul>
+        <a href="https://www.planity.com/deborah-coiffure-esthetique-20260-lumio" target="_blank" rel="noopener" class="cta-ghost card-r mt-5 inline-flex w-full justify-center py-2.5 text-[.85rem] track-wide font-medium">Réserver un soin</a>
+      </article>
+
+      <!-- carte 3 - Massages (bas gauche) -->
+      <article class="dial-spoke ufield card-r bg-bg2 border border-line p-6 absolute" data-univers="massages"
+               style="width:300px;left:6%;bottom:4%;">
+        <div class="flex items-start justify-between">
+          <h3 class="font-display text-2xl text-accent">Massages</h3>
+          <svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><g class="u-mini" stroke="var(--gold)" stroke-width="1.3"></g><circle cx="20" cy="20" r="3.4" fill="none" stroke="var(--gold)" stroke-width="1.3"/></svg>
+        </div>
+        <p class="text-[.82rem] text-ink2 track-wide mt-0.5">Bien-être &amp; drainage, avec Déborah</p>
+        <ul class="mt-4 space-y-2 text-[.92rem] text-ink/90">
+          <li class="flex justify-between gap-3"><span>Drainage Renata França</span><span class="text-gold font-medium whitespace-nowrap">110 €</span></li>
+          <li class="flex justify-between gap-3"><span>Cure 5 séances</span><span class="text-gold font-medium whitespace-nowrap">450 €</span></li>
+          <li class="flex justify-between gap-3"><span>Massage californien</span><span class="text-gold font-medium whitespace-nowrap">80-130 €</span></li>
+          <li class="flex justify-between gap-3"><span>Massage ayurvédique</span><span class="text-gold font-medium whitespace-nowrap">120 €</span></li>
+        </ul>
+        <a href="https://www.planity.com/deborah-coiffure-esthetique-20260-lumio" target="_blank" rel="noopener" class="cta-ghost card-r mt-5 inline-flex w-full justify-center py-2.5 text-[.85rem] track-wide font-medium">Réserver un massage</a>
+      </article>
+
+      <!-- carte 4 - Ongles (bas droite) -->
+      <article class="dial-spoke ufield card-r bg-bg2 border border-line p-6 absolute" data-univers="ongles"
+               style="width:300px;right:6%;bottom:4%;">
+        <div class="flex items-start justify-between">
+          <h3 class="font-display text-2xl text-accent leading-tight">Ongles &amp; mains</h3>
+          <svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><g class="u-mini" stroke="var(--gold)" stroke-width="1.3"></g><circle cx="20" cy="20" r="3.4" fill="none" stroke="var(--gold)" stroke-width="1.3"/></svg>
+        </div>
+        <p class="text-[.82rem] text-ink2 track-wide mt-0.5">Beauté des mains, avec Marie</p>
+        <ul class="mt-4 space-y-2 text-[.92rem] text-ink/90">
+          <li class="flex justify-between gap-3"><span>Beauté des mains + vernis</span><span class="text-gold font-medium whitespace-nowrap">30 €</span></li>
+          <li class="flex justify-between gap-3"><span>Vernis semi-permanent</span><span class="text-gold font-medium whitespace-nowrap">35 €</span></li>
+          <li class="flex justify-between gap-3"><span>Épilation à la cire</span><span class="text-gold font-medium whitespace-nowrap">12-22 €</span></li>
+        </ul>
+        <a href="https://www.planity.com/deborah-coiffure-esthetique-20260-lumio" target="_blank" rel="noopener" class="cta-ghost card-r mt-5 inline-flex w-full justify-center py-2.5 text-[.85rem] track-wide font-medium">Réserver ongles</a>
+      </article>
+    </div>
+
+    <!-- MOBILE / TABLET: frise de puces + stack -->
+    <div class="lg:hidden">
+      <!-- frise sunburst -->
+      <div class="flex items-center justify-center gap-5 mb-9" data-reveal>
+        <span class="text-[.7rem] track-wider uppercase text-ink2" id="mob-frise-label">Coiffure · Visage · Massages · Ongles</span>
+      </div>
+      <div class="grid sm:grid-cols-2 gap-5">
+        <!-- m-coiffure -->
+        <article class="ufield card-r bg-bg2 border border-line p-6" data-reveal>
+          <div class="flex items-center gap-3">
+            <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><g class="u-mini" stroke="var(--gold)" stroke-width="1.3"></g><circle cx="20" cy="20" r="3.6" fill="none" stroke="var(--gold)" stroke-width="1.3"/></svg>
+            <div><h3 class="font-display text-2xl text-accent leading-none">Coiffure</h3><p class="text-[.8rem] text-ink2 track-wide mt-1">Laetitia &amp; Céline</p></div>
+          </div>
+          <ul class="mt-4 space-y-2 text-[.92rem] text-ink/90">
+            <li class="flex justify-between gap-3"><span>Shampoing + Brushing</span><span class="text-gold font-medium whitespace-nowrap">24-40 €</span></li>
+            <li class="flex justify-between gap-3"><span>Coloration + brushing</span><span class="text-gold font-medium whitespace-nowrap">78-115 €</span></li>
+            <li class="flex justify-between gap-3"><span>Mèches</span><span class="text-gold font-medium whitespace-nowrap">dès 102 €</span></li>
+            <li class="flex justify-between gap-3"><span>Coupe homme</span><span class="text-gold font-medium whitespace-nowrap">16-24 €</span></li>
+          </ul>
+          <a href="https://www.planity.com/deborah-coiffure-esthetique-20260-lumio" target="_blank" rel="noopener" class="cta-ghost card-r mt-5 inline-flex w-full justify-center py-2.5 text-[.85rem] track-wide font-medium">Réserver</a>
+        </article>
+        <!-- m-visage -->
+        <article class="ufield card-r bg-bg2 border border-line p-6" data-reveal>
+          <div class="flex items-center gap-3">
+            <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><g class="u-mini" stroke="var(--gold)" stroke-width="1.3"></g><circle cx="20" cy="20" r="3.6" fill="none" stroke="var(--gold)" stroke-width="1.3"/></svg>
+            <div><h3 class="font-display text-2xl text-accent leading-none">Soins visage K-Beauty</h3><p class="text-[.8rem] text-ink2 track-wide mt-1">Déborah, 20 ans d'expertise</p></div>
+          </div>
+          <ul class="mt-4 space-y-2 text-[.92rem] text-ink/90">
+            <li class="flex justify-between gap-3"><span>Soin Booster Collagène</span><span class="text-gold font-medium whitespace-nowrap">dès 120 €</span></li>
+            <li class="flex justify-between gap-3"><span>Microneedling Exosome</span><span class="text-gold font-medium whitespace-nowrap">120 €</span></li>
+            <li class="flex justify-between gap-3"><span>V-Tox Lift</span><span class="text-gold font-medium whitespace-nowrap">90 €</span></li>
+            <li class="flex justify-between gap-3"><span>Peeling Illuminé</span><span class="text-gold font-medium whitespace-nowrap">110 €</span></li>
+          </ul>
+          <a href="https://www.planity.com/deborah-coiffure-esthetique-20260-lumio" target="_blank" rel="noopener" class="cta-ghost card-r mt-5 inline-flex w-full justify-center py-2.5 text-[.85rem] track-wide font-medium">Réserver</a>
+        </article>
+        <!-- m-massages -->
+        <article class="ufield card-r bg-bg2 border border-line p-6" data-reveal>
+          <div class="flex items-center gap-3">
+            <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><g class="u-mini" stroke="var(--gold)" stroke-width="1.3"></g><circle cx="20" cy="20" r="3.6" fill="none" stroke="var(--gold)" stroke-width="1.3"/></svg>
+            <div><h3 class="font-display text-2xl text-accent leading-none">Massages bien-être</h3><p class="text-[.8rem] text-ink2 track-wide mt-1">Drainage, avec Déborah</p></div>
+          </div>
+          <ul class="mt-4 space-y-2 text-[.92rem] text-ink/90">
+            <li class="flex justify-between gap-3"><span>Drainage Renata França</span><span class="text-gold font-medium whitespace-nowrap">110 €</span></li>
+            <li class="flex justify-between gap-3"><span>Cure 5 séances</span><span class="text-gold font-medium whitespace-nowrap">450 €</span></li>
+            <li class="flex justify-between gap-3"><span>Massage californien</span><span class="text-gold font-medium whitespace-nowrap">80-130 €</span></li>
+            <li class="flex justify-between gap-3"><span>Massage ayurvédique</span><span class="text-gold font-medium whitespace-nowrap">120 €</span></li>
+          </ul>
+          <a href="https://www.planity.com/deborah-coiffure-esthetique-20260-lumio" target="_blank" rel="noopener" class="cta-ghost card-r mt-5 inline-flex w-full justify-center py-2.5 text-[.85rem] track-wide font-medium">Réserver</a>
+        </article>
+        <!-- m-ongles -->
+        <article class="ufield card-r bg-bg2 border border-line p-6" data-reveal>
+          <div class="flex items-center gap-3">
+            <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><g class="u-mini" stroke="var(--gold)" stroke-width="1.3"></g><circle cx="20" cy="20" r="3.6" fill="none" stroke="var(--gold)" stroke-width="1.3"/></svg>
+            <div><h3 class="font-display text-2xl text-accent leading-none">Ongles &amp; beauté des mains</h3><p class="text-[.8rem] text-ink2 track-wide mt-1">Avec Marie</p></div>
+          </div>
+          <ul class="mt-4 space-y-2 text-[.92rem] text-ink/90">
+            <li class="flex justify-between gap-3"><span>Beauté des mains + vernis</span><span class="text-gold font-medium whitespace-nowrap">30 €</span></li>
+            <li class="flex justify-between gap-3"><span>Vernis semi-permanent</span><span class="text-gold font-medium whitespace-nowrap">35 €</span></li>
+            <li class="flex justify-between gap-3"><span>Épilation à la cire</span><span class="text-gold font-medium whitespace-nowrap">12-22 €</span></li>
+          </ul>
+          <a href="https://www.planity.com/deborah-coiffure-esthetique-20260-lumio" target="_blank" rel="noopener" class="cta-ghost card-r mt-5 inline-flex w-full justify-center py-2.5 text-[.85rem] track-wide font-medium">Réserver</a>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALERIE LE SALON EN LUMIÈRE ============ -->
+<section class="relative bg-bg2 py-20 sm:py-28 overflow-hidden">
+  <!-- quart sunburst en coin -->
+  <svg class="absolute top-0 right-0 w-64 h-64 opacity-30 pointer-events-none" viewBox="0 0 200 200" aria-hidden="true">
+    <g id="corner-rays" stroke="var(--gold)" stroke-width="1"></g>
+  </svg>
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="max-w-2xl mb-12">
+      <p class="eyebrow text-gold" data-reveal>Le salon en lumière</p>
+      <h2 class="font-display font-light mt-3 leading-tight" style="font-size:clamp(2rem,5.4vw,3.4rem);" data-reveal>Sous les rayons du laiton</h2>
+      <p class="text-ink2 mt-4" data-reveal>Mur émeraude, miroirs soleil dorés et grande fenêtre cintrée ouverte sur les montagnes : un décor pensé comme un écrin.</p>
+    </div>
+    <div class="grid md:grid-cols-12 gap-5 items-end">
+      <figure class="md:col-span-7" data-reveal>
+        <div class="card-r overflow-hidden border border-line" style="box-shadow:0 10px 36px rgba(26,32,28,.08);">
+          <img src="./assets/images/salon-04.webp" alt="Espace coiffage du salon, mur émeraude et deux miroirs soleil dorés, fauteuils dorés" class="w-full aspect-[4/3] object-cover" loading="lazy" decoding="async"/>
+        </div>
+        <figcaption class="text-[.84rem] text-ink2 mt-3 track-wide">Notre espace coiffage, mur émeraude et miroirs soleil en laiton.</figcaption>
+      </figure>
+      <figure class="md:col-span-5 md:mb-10" data-reveal>
+        <div class="card-r overflow-hidden border border-line" style="box-shadow:0 10px 36px rgba(26,32,28,.08);">
+          <img src="./assets/images/salon-03.webp" alt="Poste de coiffage et grande fenêtre cintrée ouvrant sur les montagnes de Balagne" class="w-full aspect-[3/4] object-cover" loading="lazy" decoding="async"/>
+        </div>
+        <figcaption class="text-[.84rem] text-ink2 mt-3 track-wide">La fenêtre cintrée, sur le maquis et les montagnes.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ K-BEAUTY SPLIT ============ -->
+<section id="kbeauty" class="relative py-20 sm:py-28 overflow-hidden">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+    <figure class="relative" data-reveal>
+      <div class="card-r overflow-hidden border border-line" style="box-shadow:0 14px 44px rgba(26,32,28,.1);">
+        <img src="./assets/images/salon-05.webp" alt="Cabine de soins K-Beauty, murs sable microciment, miroir soleil en rotin et ambiance spa chaleureuse" class="w-full aspect-[4/3] object-cover" loading="lazy" decoding="async"/>
+      </div>
+      <span class="absolute -top-3 -left-3 bg-accent text-bg2 text-[.72rem] track-wider uppercase px-4 py-2 card-r" style="box-shadow:0 6px 20px rgba(31,92,73,.3);">Certifiée K-Beauty</span>
+    </figure>
+
+    <div>
+      <p class="eyebrow text-gold" data-reveal>L'expertise rare</p>
+      <h2 class="font-display font-light mt-3 leading-tight" style="font-size:clamp(2rem,5vw,3.2rem);" data-reveal>Déborah, esthéticienne depuis plus de 20 ans</h2>
+      <p class="text-ink/90 mt-5 text-[1.05rem]" data-reveal>
+        Des soins dermo-esthétiques coréens nouvelle génération, inspirés des dernières technologies de Corée : <span class="text-accent font-medium">microneedling exosome</span>, <span class="text-accent font-medium">carboxythérapie CO2</span>, <span class="text-accent font-medium">V-Tox Lift</span> et <span class="text-accent font-medium">peeling illuminé</span>. Des résultats visibles sur l'éclat, l'hydratation et la fermeté.
+      </p>
+      <p class="text-ink2 mt-4" data-reveal>
+        Côté détente, la méthode <span class="italic font-display text-[1.15rem] text-accent">Renata França</span> draine, allège les jambes lourdes et apporte une profonde sensation de légèreté.
+      </p>
+      <div class="flex flex-wrap gap-2.5 mt-6" data-reveal>
+        <span class="border border-gold/60 text-accent card-r px-3.5 py-1.5 text-[.82rem]">Soins dermo-esthétiques coréens</span>
+        <span class="border border-gold/60 text-accent card-r px-3.5 py-1.5 text-[.82rem]">Drainage Renata França</span>
+        <span class="border border-gold/60 text-accent card-r px-3.5 py-1.5 text-[.82rem]">Microneedling exosome</span>
+      </div>
+      <a href="https://www.planity.com/deborah-coiffure-esthetique-20260-lumio" target="_blank" rel="noopener"
+         class="cta-emrld card-r mt-8 inline-flex px-7 py-3.5 track-wide font-medium text-[.95rem]" data-reveal>Réserver un soin visage</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ÉQUIPE - médaillons sunburst ============ -->
+<section id="equipe" class="relative bg-accent text-bg2 py-20 sm:py-28 overflow-hidden">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-14">
+      <p class="eyebrow text-gold" data-reveal>L'équipe</p>
+      <h2 class="font-display font-light mt-3 leading-tight" style="font-size:clamp(2rem,5.4vw,3.4rem);" data-reveal>Quatre professionnelles, une prise en charge complète</h2>
+      <p class="text-bg2/80 mt-4" data-reveal>De la tête aux pieds, chacune son art, le même soin de la lumière et du détail.</p>
+    </div>
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-7 sm:gap-10">
+      <!-- medaillon template generated for 4 -->
+      <figure class="text-center team-medal" data-reveal>
+        <div class="relative mx-auto" style="width:130px;height:130px;">
+          <svg viewBox="0 0 160 160" class="w-full h-full" aria-hidden="true"><g class="medal-rays" stroke="#E9C77A" stroke-width="1.1"></g><circle cx="80" cy="80" r="50" fill="rgba(251,247,238,.06)" stroke="#E9C77A" stroke-width="1.2"/></svg>
+          <span class="absolute inset-0 flex items-center justify-center font-display text-5xl text-[#F2E2BE]">D</span>
+        </div>
+        <h3 class="font-display text-2xl mt-4">Déborah</h3>
+        <p class="text-[.82rem] text-bg2/75 track-wide mt-1">Esthétique &amp; massages</p>
+      </figure>
+      <figure class="text-center team-medal" data-reveal>
+        <div class="relative mx-auto" style="width:130px;height:130px;">
+          <svg viewBox="0 0 160 160" class="w-full h-full" aria-hidden="true"><g class="medal-rays" stroke="#E9C77A" stroke-width="1.1"></g><circle cx="80" cy="80" r="50" fill="rgba(251,247,238,.06)" stroke="#E9C77A" stroke-width="1.2"/></svg>
+          <span class="absolute inset-0 flex items-center justify-center font-display text-5xl text-[#F2E2BE]">L</span>
+        </div>
+        <h3 class="font-display text-2xl mt-4">Laetitia</h3>
+        <p class="text-[.82rem] text-bg2/75 track-wide mt-1">Coiffure</p>
+      </figure>
+      <figure class="text-center team-medal" data-reveal>
+        <div class="relative mx-auto" style="width:130px;height:130px;">
+          <svg viewBox="0 0 160 160" class="w-full h-full" aria-hidden="true"><g class="medal-rays" stroke="#E9C77A" stroke-width="1.1"></g><circle cx="80" cy="80" r="50" fill="rgba(251,247,238,.06)" stroke="#E9C77A" stroke-width="1.2"/></svg>
+          <span class="absolute inset-0 flex items-center justify-center font-display text-5xl text-[#F2E2BE]">C</span>
+        </div>
+        <h3 class="font-display text-2xl mt-4">Céline</h3>
+        <p class="text-[.82rem] text-bg2/75 track-wide mt-1">Coiffure</p>
+      </figure>
+      <figure class="text-center team-medal" data-reveal>
+        <div class="relative mx-auto" style="width:130px;height:130px;">
+          <svg viewBox="0 0 160 160" class="w-full h-full" aria-hidden="true"><g class="medal-rays" stroke="#E9C77A" stroke-width="1.1"></g><circle cx="80" cy="80" r="50" fill="rgba(251,247,238,.06)" stroke="#E9C77A" stroke-width="1.2"/></svg>
+          <span class="absolute inset-0 flex items-center justify-center font-display text-5xl text-[#F2E2BE]">M</span>
+        </div>
+        <h3 class="font-display text-2xl mt-4">Marie</h3>
+        <p class="text-[.82rem] text-bg2/75 track-wide mt-1">Ongles &amp; mains</p>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PREUVE SOCIALE - halo d'avis ============ -->
+<section id="avis" class="relative bg-bg2 py-20 sm:py-28 overflow-hidden">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8">
+    <div class="grid lg:grid-cols-12 gap-12 items-center">
+      <!-- score halo -->
+      <div class="lg:col-span-5 text-center" data-reveal>
+        <div class="relative mx-auto" style="width:min(78vw,300px);aspect-ratio:1;">
+          <svg viewBox="0 0 300 300" class="absolute inset-0 w-full h-full" aria-hidden="true"><g id="score-rays" stroke="var(--gold)" stroke-width="1.1"></g></svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-center">
+            <span class="font-display text-accent leading-none" style="font-size:clamp(3.6rem,15vw,5.4rem);">4,9</span>
+            <span class="text-ink2 text-[.9rem] track-wide mt-1">sur 5</span>
+            <span class="eyebrow text-gold mt-3" style="font-size:.66rem;">274 avis Planity</span>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-x-8 gap-y-2 max-w-xs mx-auto mt-8 text-[.86rem]">
+          <div class="flex justify-between"><span class="text-ink2">Accueil</span><span class="text-accent font-medium">5,0</span></div>
+          <div class="flex justify-between"><span class="text-ink2">Qualité</span><span class="text-accent font-medium">5,0</span></div>
+          <div class="flex justify-between"><span class="text-ink2">Cadre</span><span class="text-accent font-medium">4,9</span></div>
+          <div class="flex justify-between"><span class="text-ink2">Propreté</span><span class="text-accent font-medium">4,9</span></div>
+        </div>
+      </div>
+
+      <!-- verbatims -->
+      <div class="lg:col-span-7">
+        <p class="eyebrow text-gold" data-reveal>Ce qu'elles en disent</p>
+        <h2 class="font-display font-light mt-3 leading-tight" style="font-size:clamp(1.8rem,4.6vw,2.8rem);" data-reveal>Un soleil de satisfaction</h2>
+        <div class="grid sm:grid-cols-2 gap-4 mt-7">
+          <blockquote class="card-r bg-bg border border-line p-5" data-reveal>
+            <div class="text-gold text-sm mb-2" aria-hidden="true">★★★★★</div>
+            <p class="font-display italic text-[1.18rem] text-ink leading-snug">« Super comme d'habitude. »</p>
+          </blockquote>
+          <blockquote class="card-r bg-bg border border-line p-5" data-reveal>
+            <div class="text-gold text-sm mb-2" aria-hidden="true">★★★★★</div>
+            <p class="font-display italic text-[1.18rem] text-ink leading-snug">« Coiffeuses professionnelles et agréables. »</p>
+          </blockquote>
+          <blockquote class="card-r bg-bg border border-line p-5 sm:col-span-2" data-reveal>
+            <div class="text-gold text-sm mb-2" aria-hidden="true">★★★★★</div>
+            <p class="font-display italic text-[1.18rem] text-ink leading-snug">« Ce n'est pas compliqué, j'adore. »</p>
+          </blockquote>
+        </div>
+        <div class="flex items-center gap-4 mt-7" data-reveal>
+          <div class="card-r overflow-hidden border border-line shrink-0" style="width:72px;height:72px;box-shadow:0 6px 18px rgba(26,32,28,.12);">
+            <img src="./assets/images/salon-01.webp" alt="Carte de visite Déborah Coiffure Esthétique, noir et or" class="w-full h-full object-cover" loading="lazy" decoding="async"/>
+          </div>
+          <p class="text-ink2 text-[.92rem]">Une note quasi parfaite portée par les habituées de la Balagne et les visiteurs du port.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ INFOS & ACCÈS + FOOTER (charbon) ============ -->
+<footer id="infos" class="relative bg-ink text-bg2 overflow-hidden">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 py-20 sm:py-24 grid lg:grid-cols-2 gap-12 lg:gap-16">
+    <div>
+      <p class="eyebrow text-gold" data-reveal>Nous trouver</p>
+      <h2 class="font-display font-light mt-3 leading-tight" style="font-size:clamp(2rem,5vw,3.2rem);" data-reveal>Au port de Sant'Ambroggio</h2>
+
+      <dl class="mt-8 space-y-5 text-[1.02rem]">
+        <div class="flex gap-4" data-reveal>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E9C77A" stroke-width="1.5" class="mt-0.5 shrink-0" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 1114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          <div><dt class="sr-only">Adresse</dt><dd>Marine de Sant'Ambroggio, sous les galeries commerçantes<br>20260 Lumio, Balagne (Haute-Corse)</dd></div>
+        </div>
+        <div class="flex gap-4" data-reveal>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E9C77A" stroke-width="1.5" class="mt-0.5 shrink-0" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <div><dt class="sr-only">Horaires</dt><dd>Mardi au samedi, 9h00 à 18h00<br><span class="text-bg2/70">Fermé dimanche et lundi</span></dd></div>
+        </div>
+        <div class="flex gap-4" data-reveal>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E9C77A" stroke-width="1.5" class="mt-0.5 shrink-0" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>
+          <div><dt class="sr-only">Téléphone</dt><dd><a href="tel:+33495607079" class="hover:text-gold transition-colors">04 95 60 70 79</a></dd></div>
+        </div>
+        <div class="flex gap-4" data-reveal>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E9C77A" stroke-width="1.5" class="mt-0.5 shrink-0" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="#E9C77A" stroke="none"/></svg>
+          <div><dt class="sr-only">Instagram</dt><dd><a href="https://www.instagram.com/deborah_coiffure_esthetique/" target="_blank" rel="noopener" class="hover:text-gold transition-colors">@deborah_coiffure_esthetique</a></dd></div>
+        </div>
+      </dl>
+
+      <a href="https://www.planity.com/deborah-coiffure-esthetique-20260-lumio" target="_blank" rel="noopener"
+         class="card-r mt-9 inline-flex items-center justify-center gap-2 bg-gold text-ink px-7 py-4 track-wide font-medium text-[.95rem] w-full sm:w-auto hover:brightness-105 transition" data-reveal>
+        Réserver sur Planity
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+
+    <div class="lg:pt-2" data-reveal>
+      <div class="card-r overflow-hidden border border-gold/40" style="box-shadow:0 14px 44px rgba(0,0,0,.3);">
+        <iframe title="Carte du salon Déborah, Marine de Sant'Ambroggio, Lumio"
+          src="https://maps.google.com/maps?q=42.6031467,8.8264734&z=15&output=embed"
+          width="100%" height="420" style="border:0;display:block;filter:saturate(.92) contrast(1.02);" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- footer wordmark -->
+  <div class="border-t border-white/12">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><g id="foot-rays" stroke="#E9C77A" stroke-width="1.3"></g><circle cx="20" cy="20" r="4.2" fill="none" stroke="#E9C77A" stroke-width="1.3"/></svg>
+        <span class="font-display text-2xl track-wider">DÉBORAH</span>
+      </div>
+      <p class="text-bg2/55 text-[.82rem] text-center sm:text-right">
+        Coiffure Esthétique, Marine de Sant'Ambroggio, Lumio.<br class="hidden sm:block">
+        Site réalisé avec soin par <a href="https://webagentic.speedpost.fr" target="_blank" rel="noopener" class="hover:text-gold transition-colors">SpeedPost.fr</a>.
+      </p>
+    </div>
+  </div>
+</footer>
+
+<script type="module">
+import { animate, inView } from 'https://cdn.jsdelivr.net/npm/motion@10.18.0/+esm';
+
+document.documentElement.classList.add('js-ready');
+
+const SVGNS = 'http://www.w3.org/2000/svg';
+
+/* ---- Sunburst ray generator (lines from center outward) ---- */
+function buildRays(group, opts){
+  if(!group) return;
+  const { n, cx, cy, r0, r1, animated=false, jitter=0 } = opts;
+  for(let i=0;i<n;i++){
+    const a = (i/n)*Math.PI*2 - Math.PI/2;
+    const rr1 = r1 - (jitter? (i%2)*jitter : 0);
+    const x1 = cx + Math.cos(a)*r0, y1 = cy + Math.sin(a)*r0;
+    const x2 = cx + Math.cos(a)*rr1, y2 = cy + Math.sin(a)*rr1;
+    const ln = document.createElementNS(SVGNS,'line');
+    ln.setAttribute('x1',x1.toFixed(2)); ln.setAttribute('y1',y1.toFixed(2));
+    ln.setAttribute('x2',x2.toFixed(2)); ln.setAttribute('y2',y2.toFixed(2));
+    if(animated){ ln.classList.add('ray'); ln.style.animationDelay = (i*0.018)+'s'; ln.style.transformOrigin = `${x1.toFixed(2)}px ${y1.toFixed(2)}px`; }
+    group.appendChild(ln);
+  }
+}
+/* ---- Partial arc rays (for corner / manifeste / cadran spokes) ---- */
+function buildArc(group, opts){
+  if(!group) return;
+  const { n, cx, cy, r0, r1, startA, endA } = opts;
+  for(let i=0;i<n;i++){
+    const a = startA + (endA-startA)*(i/(n-1));
+    const x1 = cx + Math.cos(a)*r0, y1 = cy + Math.sin(a)*r0;
+    const x2 = cx + Math.cos(a)*r1, y2 = cy + Math.sin(a)*r1;
+    const ln = document.createElementNS(SVGNS,'line');
+    ln.setAttribute('x1',x1.toFixed(2)); ln.setAttribute('y1',y1.toFixed(2));
+    ln.setAttribute('x2',x2.toFixed(2)); ln.setAttribute('y2',y2.toFixed(2));
+    group.appendChild(ln);
+  }
+}
+
+/* micro rays in nav + footer wordmark */
+function microRays(group){
+  if(!group) return;
+  buildRays(group, { n:12, cx:20, cy:20, r0:7, r1:15 });
+}
+microRays(document.getElementById('micro-rays'));
+microRays(document.getElementById('foot-rays'));
+
+/* hero full sunburst (animated fan) */
+buildRays(document.getElementById('hero-rays'), { n:48, cx:200, cy:200, r0:58, r1:190, animated:true, jitter:18 });
+
+/* manifeste half rays at bottom */
+buildArc(document.getElementById('manifeste-rays'), { n:40, cx:200, cy:200, r0:30, r1:200, startA:Math.PI, endA:Math.PI*2 });
+
+/* cadran central rays (full) */
+buildRays(document.getElementById('dial-rays'), { n:36, cx:170, cy:170, r0:50, r1:160, jitter:14 });
+
+/* corner quarter */
+buildArc(document.getElementById('corner-rays'), { n:18, cx:200, cy:0, r0:30, r1:200, startA:Math.PI*0.5, endA:Math.PI });
+
+/* score halo rays */
+buildRays(document.getElementById('score-rays'), { n:44, cx:150, cy:150, r0:108, r1:146, jitter:12 });
+
+/* mini rays inside univers cards + team medallions */
+document.querySelectorAll('.u-mini').forEach(g => buildRays(g, { n:14, cx:20, cy:20, r0:6, r1:17 }));
+document.querySelectorAll('.medal-rays').forEach(g => buildRays(g, { n:36, cx:80, cy:80, r0:54, r1:76, jitter:6 }));
+
+/* ---- DESKTOP DIAL: connect hub to each card with a ray line ---- */
+function drawDialLinks(){
+  const svg = document.getElementById('dial-links');
+  if(!svg) return;
+  const wrap = svg.parentElement;
+  const wb = wrap.getBoundingClientRect();
+  svg.setAttribute('viewBox', `0 0 ${wb.width} ${wb.height}`);
+  svg.innerHTML = '';
+  const cx = wb.width/2, cy = wb.height/2;
+  document.querySelectorAll('.dial-spoke').forEach(card => {
+    const cb = card.getBoundingClientRect();
+    const tx = cb.left - wb.left + cb.width/2;
+    const ty = cb.top - wb.top + cb.height/2;
+    const ang = Math.atan2(ty-cy, tx-cx);
+    const x1 = cx + Math.cos(ang)*150, y1 = cy + Math.sin(ang)*150;
+    const x2 = cx + Math.cos(ang)*(Math.hypot(tx-cx,ty-cy)-130), y2 = cy + Math.sin(ang)*(Math.hypot(tx-cx,ty-cy)-130);
+    const ln = document.createElementNS(SVGNS,'line');
+    ln.setAttribute('x1',x1); ln.setAttribute('y1',y1);
+    ln.setAttribute('x2',x2); ln.setAttribute('y2',y2);
+    ln.setAttribute('stroke','var(--line)'); ln.setAttribute('stroke-width','1.4');
+    ln.classList.add('dial-ray'); ln.setAttribute('opacity','.6');
+    ln.dataset.for = card.dataset.univers;
+    svg.appendChild(ln);
+    card.addEventListener('mouseenter', () => { ln.classList.add('is-on'); ln.setAttribute('stroke','var(--gold)'); ln.setAttribute('opacity','1'); });
+    card.addEventListener('mouseleave', () => { ln.setAttribute('stroke','var(--line)'); ln.setAttribute('opacity','.6'); });
+  });
+}
+if(window.matchMedia('(min-width: 1024px)').matches){
+  drawDialLinks();
+  let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt=setTimeout(drawDialLinks,150); });
+}
+
+/* ---- Reveals (one-shot inView) ---- */
+inView('[data-reveal]', el => {
+  animate(el, { opacity:[0,1], transform:['translateY(16px)','translateY(0)'] },
+    { duration:0.5, easing:[0.2,0.7,0.2,1] });
+}, { amount: 0.2 });
+
+/* ---- Nav appearance on scroll (state only, no scroll-linked animation) ---- */
+const nav = document.getElementById('nav');
+const navWords = nav.querySelectorAll('.nav-word');
+const navMids = nav.querySelectorAll('.nav-mid');
+function navState(){
+  const solid = window.scrollY > 40;
+  nav.classList.toggle('bg-bg/85', solid);
+  nav.classList.toggle('backdrop-blur-md', solid);
+  nav.classList.toggle('shadow-[0_1px_0_rgba(185,139,62,.25)]', solid);
+  const col = solid ? 'var(--ink)' : '#fff';
+  const sh = solid ? 'none' : '0 1px 6px rgba(0,0,0,.4)';
+  nav.querySelectorAll('.nav-word, .nav-mid').forEach(e => { e.style.color = col; e.style.textShadow = sh; });
+  nav.querySelector('#micro-rays')?.parentElement.style.setProperty('color', solid ? 'var(--gold)' : '#E9C77A');
+}
+navState();
+window.addEventListener('scroll', navState, { passive:true });
+
+/* ---- Mobile menu ---- */
+const overlay = document.getElementById('menu-overlay');
+const openBtn = document.getElementById('menu-open');
+const closeBtn = document.getElementById('menu-close');
+function openMenu(){ overlay.hidden = false; document.body.style.overflow='hidden'; }
+function closeMenu(){ overlay.hidden = true; document.body.style.overflow=''; }
+openBtn?.addEventListener('click', openMenu);
+closeBtn?.addEventListener('click', closeMenu);
+overlay?.querySelectorAll('.m-link').forEach(a => a.addEventListener('click', closeMenu));
+document.addEventListener('keydown', e => { if(e.key==='Escape' && !overlay.hidden) closeMenu(); });
+</script>
+</body>
+</html>
